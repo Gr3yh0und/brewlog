@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version
 
 ## [Unreleased]
 
+### Added
+- The app can be installed on an Android phone (Chrome menu, "Install app"): own icon, no address bar, start screen in its own colours (owner 2027-01-01, standard §17b).
+
 ### Fixed
 - Night review 2026-11-17, `deploy/`: local rollback skips half-written `.tmp` releases; FTP calls time out after 60 s; a missing `SITE_URL` no longer fails a good public deploy.
 - Review 2026-10-28, `deploy/`: rollback rejects `steps_back < 1` (a negative value re-uploaded the oldest snapshot); stray directories are not releases; `ftp.quit()` cannot mask the real error; snapshots and local publishes are built in a `.tmp` dir and swapped in; CRLF `.env` values, missing keys and unmatched globs give clear errors in `deploy.sh`.
