@@ -11,7 +11,7 @@ python3 web/export.py
 rm -rf dist
 mkdir dist
 cp web/index.html web/favicon.svg dist/
-cp web/manifest.json web/icon-192.png web/icon-512.png web/icon-maskable-512.png dist/  # "Install app" on the phone
+cp web/manifest.json web/icon-192.png web/icon-512.png web/icon-maskable-512.png web/fresh.js dist/  # "Install app" on the phone
 for sub in logo i18n data images; do
     [[ -d "web/$sub" ]] && cp -r "web/$sub" "dist/$sub"
 done

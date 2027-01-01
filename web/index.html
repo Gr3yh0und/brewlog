@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-health="health.json">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,6 +41,8 @@ body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg);
 .kpi-stat-val { display: block; font-size: .95rem; font-weight: 800; color: #E8C87A; line-height: 1; }
 .kpi-stat-lbl { display: block; font-size: .58rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #7A6040; margin-top: 2px; }
 .kpi-export { font-size: .62rem; color: #6A5030; line-height: 1; margin-top: 10px; }
+
+.g-app-icon, .phone-line { display: none; }
 
 /* ── Filter bars ── */
 .filter-bar, .style-bar {
@@ -400,12 +402,21 @@ tr:nth-child(even) td { background: #FDFCF8; }
 .lang-option-flag { font-size: 1.15rem; line-height: 1; }
 
 @media (max-width: 600px) {
+  /* the thin line: app icon, name, version, switches; it scrolls away with the page */
   .app-header {
-    padding: 10px 14px;
+    position: relative;
+    padding: env(safe-area-inset-top) 14px 0;
     grid-template-columns: 1fr auto;
     gap: 0 12px;
     align-items: center;
+    box-shadow: none;
   }
+  .g-app-icon { display: block; flex: none; width: 20px; height: 20px; }
+  .phone-line { display: block; font-size: .94rem; font-weight: 700; line-height: 34px; }
+  .phone-line span { margin-left: 4px; color: #C4A882; font-size: .8rem; font-weight: 400; }
+  .theme-toggle, .lang-toggle { position: relative; height: 34px; padding: 0 8px; border: 0; }
+  .theme-toggle::after, .lang-toggle::after { content: ""; position: absolute; inset: 0 0 -6px; }   /* 40 px to tap */
+  #themeLabel { display: none; }
   .header-controls {
     grid-column: 2;
     grid-row: 1;
@@ -422,17 +433,14 @@ tr:nth-child(even) td { background: #FDFCF8; }
     grid-row: 1;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
   }
-  .header-brand .logo-fallback { display: none; }
-  .header-brand .logo { display: block; height: 60px; }
+  /* !important: applyConfig() sets the display of the logo on the element */
+  .header-brand .logo, .header-brand .logo-fallback, .header-brand .subtitle { display: none !important; }
   .header-brand .header-text { white-space: nowrap; overflow: hidden; }
-  .header-brand .header-text h1 { font-size: 1.1rem; margin: 0; }
-  .header-brand .header-text .subtitle { font-size: 0.75rem; margin: 0; }
+  .header-brand .header-text h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* for a screen reader */
   .header-kpis { display: none; }
-  .logo { height: 64px; }
-  .header-text h1 { font-size: 1.15rem; }
   .grid-wrap { padding: 14px 12px 40px; }
   .detail-inner { padding: 16px 12px 50px; }
   .filter-bar, .style-bar {
@@ -478,11 +486,13 @@ tr:nth-child(even) td { background: #FDFCF8; }
     </div>
   </div>
   <div class="header-brand">
+    <svg class="g-app-icon" aria-hidden="true" viewBox="0 0 32 32"><defs><linearGradient id="app-icon" gradientUnits="userSpaceOnUse" x1="5" y1="27" x2="27" y2="5"><stop stop-color="#f08a00"/><stop offset="1" stop-color="#ffd23d"/></linearGradient></defs><g fill="none" stroke="url(#app-icon)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V24a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V11.5"/><path d="M21 14h2.5a3 3 0 0 1 3 3v3.5a3 3 0 0 1-3 3H21"/><path d="M7.3 11.5a3.3 3.3 0 0 1 .5-6.3 4.6 4.6 0 0 1 8-.9 3.9 3.9 0 0 1 5.5 3.7 2 2 0 0 1-.6 3.5z"/><path d="M11.7 16.5v5.5M16.3 16.5v5.5"/></g></svg>
     <img id="headerLogo" src="" alt="" class="logo">
     <span class="logo-fallback">🍺</span>
     <div class="header-text">
       <h1 id="headerTitle"></h1>
       <p class="subtitle" id="headerSubtitle">Brew Log</p>
+      <p class="phone-line">Brew Log <span id="appVersion"></span></p>
     </div>
   </div>
   <div class="header-kpis" id="headerKpis"></div>
@@ -1896,5 +1906,11 @@ document.addEventListener('keydown', e => {
   <div class="lightbox-caption"></div>
   <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">&#x203A;</button>
 </div>
+<script>
+// The version in the phone's top line: from the same file as the start page's tile.
+fetch('health.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+  .then(h => { if (h && h.version) document.getElementById('appVersion').textContent = h.version; }).catch(() => {});
+</script>
+<script src="fresh.js"></script>
 </body>
 </html>
