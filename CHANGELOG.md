@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version
 
 ## [Unreleased]
 
+### Changed
+- New icon in the tab and on the phone: thin lines with a colour run on black, a beer mug (owner 2027-01-01, fits the icon pack LineX).
+
 ### Added
 - The app can be installed on an Android phone (Chrome menu, "Install app"): own icon, no address bar, start screen in its own colours (owner 2027-01-01, standard §17b).
 
