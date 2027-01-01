@@ -73,7 +73,8 @@ def _release_files():
     files = {}
 
     for name in ('index.html', 'favicon.svg',
-                 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'):
+                 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+                 'fresh.js'):
         p = WEB_DIR / name
         if p.is_file():
             files[name] = p
