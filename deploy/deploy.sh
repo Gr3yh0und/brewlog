@@ -143,6 +143,12 @@ if [[ "$TARGET" == "public" || "$TARGET" == "both" ]]; then
     echo "  favicon.svg"
     send_file "$WEB_DIR/favicon.svg" "ftp://${FTP_HOST}${FTP_DIR}/favicon.svg"
 
+    # 4a. "Install app" on the phone: manifest and icons
+    for f in manifest.json icon-192.png icon-512.png icon-maskable-512.png; do
+        echo "  $f"
+        send_file "$WEB_DIR/$f" "ftp://${FTP_HOST}${FTP_DIR}/$f"
+    done
+
     # 5. Upload logo/
     echo "  logo/..."
     LOGO_ENCODED="$(urlencode "$LOGO_PNG")"

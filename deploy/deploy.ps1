@@ -92,6 +92,12 @@ if ($Target -eq 'public' -or $Target -eq 'both') {
     Write-Host "  favicon.svg"
     Send-File "$WebDir\favicon.svg" "ftp://${FTP_HOST}${FTP_DIR}/favicon.svg"
 
+    # 4a. "Install app" on the phone: manifest and icons
+    foreach ($f in @("manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png")) {
+        Write-Host "  $f"
+        Send-File "$WebDir\$f" "ftp://${FTP_HOST}${FTP_DIR}/$f"
+    }
+
     # 5. Upload logo/
     Write-Host "  logo/..."
     $LogoEncoded = [Uri]::EscapeDataString($LOGO_PNG)
